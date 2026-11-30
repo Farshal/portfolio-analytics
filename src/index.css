@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-night-950 text-mist-100 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "tnum";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-night-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-night-600;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-night-500;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold/70 ring-offset-2 ring-offset-night-950;
+  }
+}
+
+@layer components {
+  /* ---------- Surfaces ---------- */
+  .card {
+    @apply rounded-2xl border border-night-700/80 bg-night-900/70 shadow-card backdrop-blur-sm;
+  }
+
+  .card-pad {
+    @apply p-4 sm:p-5;
+  }
+
+  /* ---------- Type ---------- */
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-mist-500;
+  }
+
+  .kpi-value {
+    @apply font-display text-2xl font-semibold tabular-nums tracking-tight text-white;
+  }
+
+  .display {
+    @apply font-display font-bold uppercase leading-[0.92] tracking-tight;
+  }
+
+  /* ---------- Badge (the outline pill from the reference) ---------- */
+  .badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-gold/70 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-gold;
+  }
+
+  .badge-sm {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-night-600 bg-night-850 px-2.5 py-1 text-[11px] font-medium text-mist-300;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-night-600 bg-night-850 px-4 py-2 text-sm font-medium text-mist-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-night-500 hover:bg-night-800;
+  }
+
+  .btn-gold {
+    @apply border-gold bg-gold font-semibold text-night-950 hover:bg-gold-400 hover:shadow-glow;
+  }
+
+  .btn-ghost {
+    @apply border-gold/60 bg-transparent text-gold hover:border-gold hover:bg-gold/10;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav-link {
+    @apply relative text-sm font-medium text-mist-300 transition-colors hover:text-white;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-1.5 left-0 h-[2px] w-0 rounded-full bg-gold transition-all duration-300;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[data-active="true"]::after {
+    @apply w-full;
+  }
+
+  /* ---------- Tables ---------- */
+  .th {
+    @apply sticky top-0 z-10 bg-night-850 px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-mist-500;
+  }
+
+  .td {
+    @apply whitespace-nowrap px-3 py-2 text-sm text-mist-300;
+  }
+
+  .td-num {
+    @apply whitespace-nowrap px-3 py-2 text-right font-mono text-sm tabular-nums text-mist-100;
+  }
+}
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-gold via-gold-300 to-gold bg-clip-text text-transparent;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+}
+
+/* Recharts inherits the dark theme */
+.recharts-default-tooltip {
+  @apply !rounded-lg !border !border-night-600 !bg-night-850 !text-xs !shadow-card;
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
