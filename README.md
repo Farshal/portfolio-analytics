@@ -1,62 +1,59 @@
-# Portofolio Analitik — Farshal Rauzani Yuzka
+# Analytics Portfolio — Farshal Rauzani Yuzka
 
-Aplikasi web interaktif berisi lima studi kasus analitik. Setiap angka dihitung ulang
-di peramban dari data mentah yang sudah dibersihkan — tidak ada angka yang ditulis
-tangan, sehingga narasi dan grafik selalu konsisten.
+**Live:** https://portfolio.farshal.vercel.app
 
-## Studi kasus
+An interactive web app containing five end-to-end analytical case studies. Every
+number is recomputed in the browser from cleaned source data — nothing is typed
+in by hand, so the narrative and the charts can never drift apart.
 
-| Studi kasus | Pertanyaan | Sumber data | Baris |
+## Case studies
+
+| Case study | Question | Source data | Rows |
 |---|---|---|---|
-| Revenue Loss E-Commerce | Ke mana revenue hilang, dan apa yang bisa dikendalikan? | Gayanara fashion dataset | 3.000 order |
-| Gelombang PHK Teknologi | Sektor mana yang paling terpukul, bagaimana posisi media? | World Layoffs | 2.361 catatan |
-| Attrition Karyawan | Faktor apa yang paling bisa dikendalikan untuk menahan karyawan? | IBM HR Attrition | 1.470 karyawan |
-| Segmentasi Pelanggan | Siapa yang benar-benar membeli, dan apa pencirinya? | Bike Buyers survey | 1.000 responden |
-| Profitabilitas Retail | Mengapa penjualan besar tidak selalu berarti laba besar? | Sample Superstore | 9.994 transaksi |
+| E-Commerce Revenue Loss | Where is revenue leaking, and which part of it is actually controllable? | Gayanara fashion dataset | 3,000 orders |
+| Global Tech Layoffs | Which sectors were hit hardest, and where does media stand? | World Layoffs | 2,361 records |
+| Employee Attrition | Which factors are most controllable when trying to retain staff? | IBM HR Attrition | 1,470 employees |
+| Customer Segmentation | Who actually buys, and what distinguishes them? | Bike Buyers survey | 1,000 respondents |
+| Retail Profitability | Why do large sales not always mean large profit? | Sample Superstore | 9,994 transactions |
 
-## Menjalankan
+## Running locally
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # output ke dist/
-npm run preview  # cek hasil build
+npm run build    # output to dist/
+npm run preview  # check the build output
 ```
 
-## Stack
-
-- React 18 + TypeScript (strict)
-- Vite 5
-- Tailwind CSS 3
-- Recharts 2
-
-## Struktur
+## Structure
 
 ```
 src/
-  App.tsx              # shell, navigasi, header
-  Overview.tsx         # halaman ringkasan
-  cases/               # satu file per studi kasus
-  components/ui.tsx    # Card, Kpi, Callout, Segmented, dll
-  lib/format.ts        # formatter angka (IDR, USD, persen, tanggal)
-  lib/useData.ts       # pemuat data + cache + accessor kolom
-public/data/           # payload JSON (kolom + baris)
-scripts/               # skrip Python pembersihan data
+  Landing.tsx          landing page: hero, about, skills, background, projects, contact
+  App.tsx              shell, navigation, case view
+  cases/               one file per case study
+  components/ui.tsx    shared KPI, callout, segmented control, loading state
+  lib/format.ts        number, currency, percentage and date formatting (en-US)
+  lib/useData.ts       data loading hook
+public/
+  data/                cleaned datasets (JSON)
+  cv-*.pdf             downloadable CV
+scripts/               Python scripts that clean the raw datasets
 ```
 
-## Catatan data
+## Notes on the data
 
-- Data pribadi pelanggan (nama, email, telepon) **tidak** dimuat ke aplikasi.
-- Dataset PHK bersifat pelaporan sukarela sehingga bias ke perusahaan yang
-  terdokumentasi publik; angka absolut bukan total nasional.
-- Dataset attrition dan segmentasi bersifat observasional: temuan menunjukkan
-  korelasi, bukan kausalitas.
-- Nilai moneter mengikuti mata uang asli dataset: IDR untuk e-commerce, USD untuk
-  Superstore.
+The datasets in `public/data/` are cleaned extracts of public sources, committed
+so the app is fully static and reproducible. Category labels that come from the
+source data (province names, product categories, order status) are left in their
+original form on purpose — translating them would break the trail back to the
+raw data.
 
-## Menambah studi kasus baru
+## Stack
 
-1. Bersihkan data dengan skrip di `scripts/`, tulis payload `{ cols, rows }` ke
-   `public/data/<nama>.json`.
-2. Buat `src/cases/CaseNama.tsx` yang memakai `useData("<nama>")`.
-3. Daftarkan di `TABS` pada `src/App.tsx` dan di `CASES` pada `src/Overview.tsx`.
+React 18 · TypeScript · Vite · Tailwind CSS · Recharts
+
+## Deploy
+
+Deployed on Vercel. Production is aliased to
+`portfolio.farshal.vercel.app`.
