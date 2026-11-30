@@ -282,14 +282,14 @@ function PortraitMedallion() {
           </div>
         ) : (
           <img
-            src="/portrait.jpg"
+            src="/portrait.png"
             alt="Farshal Rauzani Yuzka"
             width={640}
             height={640}
             loading="eager"
             decoding="async"
             onError={() => setFailed(true)}
-            className="h-full w-full scale-[1.16] object-cover object-[50%_28%]"
+            className="h-full w-full scale-[1.04] object-cover object-[50%_18%]"
           />
         )}
         <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/5" />
