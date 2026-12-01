@@ -16,6 +16,8 @@ type CaseMeta = {
   question: string;
   stack: { name: string; role: string }[];
   repo?: string;
+  dashboard?: string;
+  dashboardNote?: string;
 };
 
 const CASE_META: Record<CaseId, CaseMeta> = {
@@ -35,6 +37,9 @@ const CASE_META: Record<CaseId, CaseMeta> = {
       },
     ],
     repo: "https://github.com/Farshal/Gayanara-Online-Fashion-Store-Analysis-Assignment",
+    dashboard: "/dashboard/fashion.png",
+    dashboardNote:
+      "Built in Google Sheets and Looker Studio. Its figures reconcile with the case study: Rp1,494,503,946 revenue, Rp229,163,567 lost, 15.33% loss rate, 3,000 orders.",
   },
   layoffs: {
     id: "layoffs",
@@ -52,6 +57,9 @@ const CASE_META: Record<CaseId, CaseMeta> = {
       },
     ],
     repo: "https://github.com/Farshal/World-Layoffs-Project",
+    dashboard: "/dashboard/layoffs.png",
+    dashboardNote:
+      "Built in Looker Studio. The KPI cards report 193,367 laid off, but this dashboard's own yearly bars sum to 383,159 — the full 2,361-record dataset. The KPI row was fed from an earlier 1,000-row extract, so it does not reconcile with the rest of the page. The case study below uses the full dataset.",
   },
   attrition: {
     id: "attrition",
@@ -86,6 +94,9 @@ const CASE_META: Record<CaseId, CaseMeta> = {
       },
     ],
     repo: "https://github.com/Farshal/bike-buyer-segmentation",
+    dashboard: "/dashboard/bike.png",
+    dashboardNote:
+      "Built in Excel with slicers for marital status, region, education, and occupation. Consistent with the findings below.",
   },
   superstore: {
     id: "superstore",
@@ -158,7 +169,7 @@ export default function App() {
   return (
     <div className="min-h-full bg-night-950">
       <Header
-        scrolled={scrolled}
+        scrolled={scrolled || !!openCase}
         active={openCase ? "" : active}
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((v) => !v)}
@@ -351,6 +362,44 @@ function CaseView({ meta, onBack }: { meta: CaseMeta; onBack: () => void }) {
           </div>
         </div>
       </div>
+
+      {meta.dashboard && (
+        <div className="border-b border-night-800 bg-night-900/30">
+          <div className="mx-auto max-w-[1400px] px-5 py-5 sm:px-8">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-mono text-[10px] uppercase tracking-wide text-mist-500">
+                Dashboard
+              </h2>
+              <a
+                href={meta.dashboard}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[10px] uppercase tracking-wide text-mist-400 transition-colors hover:text-gold"
+              >
+                Open full size →
+              </a>
+            </div>
+            <a
+              href={meta.dashboard}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block overflow-hidden rounded-xl border border-night-700/70 bg-night-900/60 transition-colors hover:border-gold/40"
+            >
+              <img
+                src={meta.dashboard}
+                alt={`${meta.title} dashboard`}
+                loading="lazy"
+                className="block w-full"
+              />
+            </a>
+            {meta.dashboardNote && (
+              <p className="mt-2.5 max-w-3xl text-[11px] leading-relaxed text-mist-500">
+                {meta.dashboardNote}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
 
       <div className="mx-auto max-w-[1400px] px-5 py-5 sm:px-8">
         <Suspense fallback={<Loading />}>

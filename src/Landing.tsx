@@ -19,6 +19,7 @@ type Project = {
   headlineSub: string;
   stack: { name: string; role: string }[];
   repo?: string;
+  dashboard?: boolean;
   rows: string;
   accent: string;
 };
@@ -43,6 +44,7 @@ const PROJECTS: Project[] = [
       },
     ],
     repo: "https://github.com/Farshal/Gayanara-Online-Fashion-Store-Analysis-Assignment",
+    dashboard: true,
     rows: "3,000 orders · 4,986 line items",
     accent: SERIES_COLORS[3],
   },
@@ -65,6 +67,7 @@ const PROJECTS: Project[] = [
       },
     ],
     repo: "https://github.com/Farshal/World-Layoffs-Project",
+    dashboard: true,
     rows: "2,361 records · 32 industries",
     accent: SERIES_COLORS[0],
   },
@@ -109,6 +112,7 @@ const PROJECTS: Project[] = [
       },
     ],
     repo: "https://github.com/Farshal/bike-buyer-segmentation",
+    dashboard: true,
     rows: "1,000 respondents · 14 attributes",
     accent: SERIES_COLORS[1],
   },
@@ -669,6 +673,20 @@ function Projects({ onOpen }: { onOpen: (id: CaseId) => void }) {
                 ) : (
                   <span className="font-mono text-[10px] uppercase tracking-wide text-mist-600">
                     Repository not published
+                  </span>
+                )}
+                {p.dashboard && (
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wide text-mist-500">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path
+                        d="M4 20V10M10 20V4M16 20v-7M22 20H2"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    Dashboard
                   </span>
                 )}
               </div>
