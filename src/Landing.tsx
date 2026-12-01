@@ -17,7 +17,8 @@ type Project = {
   question: string;
   headline: string;
   headlineSub: string;
-  tools: string[];
+  stack: { name: string; role: string }[];
+  repo?: string;
   rows: string;
   accent: string;
 };
@@ -31,7 +32,17 @@ const PROJECTS: Project[] = [
     question: "Where is revenue leaking, and which part of it is actually controllable?",
     headline: "Rp229.2M",
     headlineSub: "15.3% of order value lost to cancellations and returns",
-    tools: ["Google Sheets", "Looker Studio"],
+    stack: [
+      {
+        name: "Google Sheets",
+        role: "Cleaned 3,000 orders and 4,986 line items, joined order_items.order_id to products.category, and derived the 15.3% loss ratio.",
+      },
+      {
+        name: "Looker Studio",
+        role: "Interactive dashboard with province, payment method, and year filters recomputed from the cleaned sheet.",
+      },
+    ],
+    repo: "https://github.com/Farshal/Gayanara-Online-Fashion-Store-Analysis-Assignment",
     rows: "3,000 orders · 4,986 line items",
     accent: SERIES_COLORS[3],
   },
@@ -43,7 +54,17 @@ const PROJECTS: Project[] = [
     question: "Which sectors were hit hardest, and where does media stand?",
     headline: "386,379",
     headlineSub: "layoffs recorded across 2,361 entries in 60 countries",
-    tools: ["MySQL", "Looker Studio"],
+    stack: [
+      {
+        name: "MySQL",
+        role: "Cleaned 2,361 layoff records and aggregated total_laid_off by month, industry, country, and company.",
+      },
+      {
+        name: "Looker Studio",
+        role: "Dashboard for the industry and country breakdown, with a year filter that follows the data.",
+      },
+    ],
+    repo: "https://github.com/Farshal/World-Layoffs-Project",
     rows: "2,361 records · 32 industries",
     accent: SERIES_COLORS[0],
   },
@@ -55,7 +76,16 @@ const PROJECTS: Project[] = [
     question: "Which retention factor is most within a manager's control?",
     headline: "3.0×",
     headlineSub: "higher exit risk among employees who work overtime",
-    tools: ["Excel", "Power BI (DAX)"],
+    stack: [
+      {
+        name: "Excel",
+        role: "Cleaned 1,470 rows across 34 columns and derived AttritionFlag from Attrition = Yes.",
+      },
+      {
+        name: "Power BI (DAX)",
+        role: "Measures for attrition rate per segment, each paired with its sample size so small groups are not over-read.",
+      },
+    ],
     rows: "1,470 employees · 34 attributes",
     accent: SERIES_COLORS[2],
   },
@@ -67,7 +97,16 @@ const PROJECTS: Project[] = [
     question: "Who actually buys, and what distinguishes them?",
     headline: "75.0%",
     headlineSub: "best segment purchase rate vs 48.1% baseline (n=28)",
-    tools: ["Excel", "Pivot Table"],
+    stack: [
+      {
+        name: "Excel",
+        role: "Cleaned 1,000 respondents across 14 attributes and coded the Purchase field for grouping.",
+      },
+      {
+        name: "Pivot Table",
+        role: "Cross-tabbed purchase rate per segment and compared each against the 48.1% baseline to get lift.",
+      },
+    ],
     rows: "1,000 respondents · 14 attributes",
     accent: SERIES_COLORS[1],
   },
@@ -79,7 +118,16 @@ const PROJECTS: Project[] = [
     question: "Why doesn't high sales volume translate into high profit?",
     headline: "18.7%",
     headlineSub: "of transactions lose money; deep discounting is the driver",
-    tools: ["SQL (SQLite)"],
+    stack: [
+      {
+        name: "SQL (SQLite)",
+        role: "Loaded 9,994 transactions from a cp1252-encoded file, then aggregated profit by category, sub-category, region, and month.",
+      },
+      {
+        name: "SQL (SQLite)",
+        role: "Bucketed Discount into six bands and compared margin across them to isolate the loss driver.",
+      },
+    ],
     rows: "9,994 transactions · 2014–2017",
     accent: SERIES_COLORS[4],
   },
@@ -546,10 +594,11 @@ function Projects({ onOpen }: { onOpen: (id: CaseId) => void }) {
       <div className="space-y-3">
         {PROJECTS.map((p, i) => (
           <Reveal key={p.id} delay={i * 70}>
-            <button
-              onClick={() => onOpen(p.id)}
-              className="group relative w-full overflow-hidden rounded-2xl border border-night-700/70 bg-night-900/50 p-5 text-left transition-all duration-300 hover:border-gold/40 hover:bg-night-850/70 sm:p-6"
-            >
+            <div className="group relative overflow-hidden rounded-2xl border border-night-700/70 bg-night-900/50 transition-all duration-300 hover:border-gold/40 hover:bg-night-850/70">
+              <button
+                onClick={() => onOpen(p.id)}
+                className="block w-full p-5 text-left sm:p-6"
+              >
               {/* accent bar */}
               <span
                 className="absolute inset-y-0 left-0 w-[3px] origin-top scale-y-0 transition-transform duration-300 group-hover:scale-y-100"
@@ -573,16 +622,16 @@ function Projects({ onOpen }: { onOpen: (id: CaseId) => void }) {
                   <p className="mt-1 text-xs leading-relaxed text-mist-500 sm:text-sm">
                     {p.question}
                   </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {p.tools.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded border border-night-700 bg-night-950/70 px-1.5 py-0.5 font-mono text-[10px] text-mist-600"
-                      >
-                        {t}
-                      </span>
+                  <dl className="mt-3 space-y-1.5">
+                    {p.stack.map((t, k) => (
+                      <div key={k} className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                        <dt className="shrink-0 font-mono text-[10px] uppercase tracking-wide text-gold/80 sm:w-[104px] sm:pt-px">
+                          {t.name}
+                        </dt>
+                        <dd className="text-[11px] leading-relaxed text-mist-500">{t.role}</dd>
+                      </div>
                     ))}
-                  </div>
+                  </dl>
                 </div>
 
                 <div className="shrink-0 text-left sm:text-right">
@@ -600,8 +649,27 @@ function Projects({ onOpen }: { onOpen: (id: CaseId) => void }) {
                 <span className="hidden shrink-0 text-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 sm:block">
                   <Arrow />
                 </span>
+                </div>
+              </button>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-night-800/80 px-5 py-3 sm:px-6">
+                {p.repo ? (
+                  <a
+                    href={p.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wide text-mist-400 transition-colors hover:text-gold"
+                  >
+                    <RepoIcon />
+                    View repository
+                  </a>
+                ) : (
+                  <span className="font-mono text-[10px] uppercase tracking-wide text-mist-600">
+                    Repository not published
+                  </span>
+                )}
               </div>
-            </button>
+            </div>
           </Reveal>
         ))}
       </div>
@@ -666,6 +734,14 @@ function Arrow() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+    </svg>
+  );
+}
+
+function RepoIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
     </svg>
   );
 }
