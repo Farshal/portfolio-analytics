@@ -68,6 +68,7 @@ const CASE_META: Record<CaseId, CaseMeta> = {
         role: "Measures for attrition rate per segment, each paired with its sample size so small groups are not over-read.",
       },
     ],
+    repo: "https://github.com/Farshal/hr-attrition-analysis",
   },
   bike: {
     id: "bike",
@@ -84,6 +85,7 @@ const CASE_META: Record<CaseId, CaseMeta> = {
         role: "Cross-tabbed purchase rate per segment and compared each against the 48.1% baseline to get lift.",
       },
     ],
+    repo: "https://github.com/Farshal/bike-buyer-segmentation",
   },
   superstore: {
     id: "superstore",
@@ -100,6 +102,7 @@ const CASE_META: Record<CaseId, CaseMeta> = {
         role: "Bucketed Discount into six bands and compared margin across them to isolate the loss driver.",
       },
     ],
+    repo: "https://github.com/Farshal/superstore-profitability-analysis",
   },
 };
 
